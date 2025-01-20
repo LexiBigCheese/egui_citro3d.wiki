@@ -3,6 +3,7 @@ There are a few hurdles to clear before you can use minreq on the 3DS.
 ## Step 1: Grab the latest Homebrew Menu
 
 Firstly, make sure you've installed the latest Homebrew Menu from devkitPro.
+
 You can find this in the Universal Updater (https://db.universal-team.net/3ds/3ds-hbmenu)
 
 ## Step 2: Ensure you can get standard output/error from the 3DS
@@ -71,10 +72,12 @@ Run the crate as before.
 After running the crate, you should get an error about an assertion failing in some standard library rust file.
 If your terminal supports it, you should be able to `ctrl+click` (or perhaps `cmd+click` on mac) on the file path where the assertion is to open it up in your code editor of choice, and it should bring you to the assertion that caused the error.
 
-Comment out that assertion.
-**IMPORTANT:** do `cargo clean`.
-Then run the crate as before.
+1. Comment out that assertion.
+2. **IMPORTANT:** do `cargo clean`.
+3. Then run the crate as before.
 
 If you're trying to use the ureq crate instead of minreq, set the timeout to None (Untested).
+
 If you still get problems, try other URLs.
+
 If you still get problems after that, then I don't know how to help you.
