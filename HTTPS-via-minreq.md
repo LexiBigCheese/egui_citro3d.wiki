@@ -46,6 +46,11 @@ Then, in your crate's `Cargo.toml`:
 minreq = {version = "*", default-features = false, features = ["https-rustls"]}
 ```
 
+You'll also want this environment variable:
+```sh
+export CFLAGS_armv6k_nintendo_3ds="-march=armv6k -mfloat-abi=hard -finline-limit=100000"
+```
+
 Then, in your crate's `main`:
 
 ```rust
