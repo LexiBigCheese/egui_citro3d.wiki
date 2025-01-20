@@ -12,6 +12,7 @@ Create a basic Rust 3DS binary crate, who's main should look like this:
 
 ```rust
 fn main() {
+    //IMPORTANT: If you drop Soc, you can't use the network!
     let mut soc = ctru::prelude::Soc::new().expect("failed to get SOC");
     let _ = soc.redirect_to_3dslink(true, true);
     println!("stdout Hello World!");
@@ -56,6 +57,7 @@ Then, in your crate's `main`:
 
 ```rust
 fn main() {
+    //IMPORTANT: If you drop Soc, you can't use the network!
     let mut soc = ctru::prelude::Soc::new().expect("failed to get SOC");
     let _ = soc.redirect_to_3dslink(true, true);
     let resp = minreq::get("https://wttr.in/").send().expect("Minreq Error");
@@ -79,5 +81,7 @@ If your terminal supports it, you should be able to `ctrl+click` (or perhaps `cm
 If you're trying to use the ureq crate instead of minreq, set the timeout to None (Untested).
 
 If you still get problems, try other URLs.
+
+If you dropped the Soc, or never constructed it in the first place, that's the issue. You can't use the network without Soc existing.
 
 If you still get problems after that, then I don't know how to help you.
